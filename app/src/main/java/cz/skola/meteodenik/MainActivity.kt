@@ -1,18 +1,30 @@
 package cz.skola.meteodenik
 
+import android.content.IntentFilter
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.core.content.ContextCompat
 import cz.skola.meteodenik.ui.SeznamMestObrazovka
 import cz.skola.meteodenik.ui.theme.MeteoDenikTheme
 
 private const val TAG = "Cyklus"
+private val receiver = ZaznamUlozenReceiver { mesto ->
+    Log.d(TAG, "MainActivity dostala zprávu o uložení: $mesto")
+}
+
 class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         Log.d(TAG, "MainActivity  onStart")
+        ContextCompat.registerReceiver(
+            this,
+            receiver,
+            IntentFilter(ZaznamUlozenReceiver.ACTION_ZAZNAM_ULOZEN),
+            ContextCompat.RECEIVER_NOT_EXPORTED
+        )
     }
 
     override fun onDestroy() {
