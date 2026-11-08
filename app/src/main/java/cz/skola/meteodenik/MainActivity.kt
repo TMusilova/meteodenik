@@ -40,6 +40,7 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         Log.d(TAG, "MainActivity  onStop")
+        unregisterReceiver(receiver)
     }
 
     override fun onPause() {
