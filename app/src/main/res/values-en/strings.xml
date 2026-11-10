@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Weather Diary</string>
+    <string name="uvodni_text">Weather Diary</string>
+    <string name="text_po_kliknuti">Clear sky, 11° C</string>
+    <string name="akce_zmen_text">Record today\'s weather</string>
+    <string name="title_activity_detail_mesta">City Details</string>
+
+    <string name="otevri_detail">Open city details</string>
+    <string name="mesto_nezname">Unknown city</string>
+    <string name="sdilet_zaznam">Share record</string>
+    <string name="sdileny_text">%1$s: %2$.1f °C — recorded in Weather Diary</string>
+    <string name="teplota_format">%1$.1f °C</string>
+    <string name="teplota_chybi">Temperature is not available</string>
+    <string name="poslat_zpravu">Record weather</string>
+
+    <string name="poloha_zjistit">Get location</string>
+    <string name="poloha_vysvetleni">We need your approximate location to show you the weather in the city where you are currently located.</string>
+    <string name="poloha_pokracovat">Continue</string>
+    <string name="poloha_povolena">Location permission granted</string>
+    <string name="poloha_bez_opravneni">Without location permission, select a city manually.</string>
+    <string name="otevrit_nastaveni">Open settings</string>
+
+    <plurals name="pocet_zaznamu">
+        <item quantity="one">%1$d record</item>
+        <item quantity="other">%1$d records</item>
+    </plurals>
+
+    <string name="seznam_titulek_pocet">My cities — %1$s</string>
+</resources>
