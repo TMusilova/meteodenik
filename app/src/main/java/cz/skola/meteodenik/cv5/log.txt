@@ -1,0 +1,25 @@
+Start:
+2026-11-05 17:47:10.646 10723-10723 Cyklus                  cz.skola.meteodenik                  D  MainActivity  onCreate   (savedInstanceState = null)
+2026-11-05 17:47:10.733 10723-10723 Cyklus                  cz.skola.meteodenik                  D  MainActivity  onStart
+2026-11-05 17:47:10.741 10723-10723 Cyklus                  cz.skola.meteodenik                  D  MainActivity  onResume
+
+Rotate left:
+2026-11-05 17:47:22.786 10723-10723 Cyklus                  cz.skola.meteodenik                  D  MainActivity  onPause
+2026-11-05 17:47:22.800 10723-10723 Cyklus                  cz.skola.meteodenik                  D  MainActivity  onStop
+2026-11-05 17:47:22.834 10723-10723 Cyklus                  cz.skola.meteodenik                  D  MainActivity  onDestroy
+2026-11-05 17:47:22.874 10723-10723 Cyklus                  cz.skola.meteodenik                  D  MainActivity  onCreate   (savedInstanceState = Bundle[{android:viewHierarchyState=Bundle[{android:views={16908290=android.view.AbsSavedState$1@f78f817}}], androidx.lifecycle.BundlableSavedStateRegistry.key=Bundle[{androidx.lifecycle.internal.SavedStateHandlesProvider=Bundle[{}], SaveableStateRegistry:-1=Bundle[{}]}], android:lastAutofillId=1073741824, android:fragments=android.app.FragmentManagerState@ae2d404}])
+2026-11-05 17:47:22.884 10723-10723 Cyklus                  cz.skola.meteodenik                  D  MainActivity  onStart
+2026-11-05 17:47:22.885 10723-10723 Cyklus                  cz.skola.meteodenik                  D  MainActivity  onResume
+
+Home:
+2026-11-05 17:47:54.958 10723-10723 Cyklus                  cz.skola.meteodenik                  D  MainActivity  onPause
+2026-11-05 17:47:55.606 10723-10723 Cyklus                  cz.skola.meteodenik                  D  MainActivity  onStop
+
+Overview:
+2026-11-05 17:48:18.557 10723-10723 Cyklus                  cz.skola.meteodenik                  D  MainActivity  onRestart
+2026-11-05 17:48:18.557 10723-10723 Cyklus                  cz.skola.meteodenik                  D  MainActivity  onStart
+2026-11-05 17:48:18.557 10723-10723 Cyklus                  cz.skola.meteodenik                  D  MainActivity  onResume
+
+Back:
+2026-11-05 17:48:40.759 10723-10723 Cyklus                  cz.skola.meteodenik                  D  MainActivity  onPause
+2026-11-05 17:48:41.382 10723-10723 Cyklus                  cz.skola.meteodenik                  D  MainActivity  onStop
