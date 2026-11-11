@@ -20,11 +20,13 @@
     <string name="poloha_povolena">Location permission granted</string>
     <string name="poloha_bez_opravneni">Without location permission, select a city manually.</string>
     <string name="otevrit_nastaveni">Open settings</string>
+    <string name="aktualni_poloha">Latitude: %1$.5f, longitude: %2$.5f</string>
+    <string name="poloha_nendostupna">Location is unavailable.</string>
 
     <plurals name="pocet_zaznamu">
         <item quantity="one">%1$d record</item>
         <item quantity="other">%1$d records</item>
     </plurals>
-
     <string name="seznam_titulek_pocet">My cities — %1$s</string>
+    <string name="detail_souhrn">%1$s currently has %2$.1f °C</string>
 </resources>
