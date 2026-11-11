@@ -1,8 +1,11 @@
 package cz.skola.meteodenik.ui
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.location.Location
+import android.location.LocationManager
 import android.net.Uri
 import android.provider.Settings
 import androidx.activity.compose.LocalActivity
@@ -84,8 +87,19 @@ fun PolohaKarta(onPolohaPovolena: () -> Unit) {
 
     Column(modifier = Modifier.padding(16.dp)) {
         when (stav) {
-            StavOpravneni.UDELENO ->
+            StavOpravneni.UDELENO -> {
                 Text(stringResource(R.string.poloha_povolena))
+
+                val poloha: Location? = try {
+                    val locationManager = context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
+                    locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER)
+                } catch (e: SecurityException) { null }
+
+                if (poloha == null) { Text(stringResource(R.string.poloha_nendostupna)) }
+                else {
+                    Text(stringResource(R.string.aktualni_poloha, poloha.latitude, poloha.longitude))
+                }
+            }
 
             StavOpravneni.ODMITNUTO_NATRVALO -> {
                 Text(

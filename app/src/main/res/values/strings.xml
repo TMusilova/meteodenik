@@ -19,6 +19,9 @@
     <string name="poloha_povolena">Poloha je povolena</string>
     <string name="poloha_bez_opravneni">Bez oprávnění k poloze vyberte město ručně.</string>
     <string name="otevrit_nastaveni">Otevřít nastavení</string>
+    <string name="aktualni_poloha">Zeměpisná šířka: %1$.5f, délka: %2$.5f</string>
+    <string name="poloha_nendostupna">Poloha není dostupná.</string>
+
     <plurals name="pocet_zaznamu">
         <item quantity="one">%1$d záznam</item>
         <item quantity="few">%1$d záznamy</item>
