@@ -25,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -49,6 +50,7 @@ import cz.skola.meteodenik.ui.theme.MeteoDenikTheme
 @Composable
 fun MestoKarta(
     mesto: Mesto,
+    onSmazat: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(modifier = modifier.fillMaxWidth()) {
@@ -90,6 +92,19 @@ fun MestoKarta(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
+
+            Column(
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    text = mesto.nazev,
+                    style = MaterialTheme.typography.titleMedium,
+                )
+            }
+
+            TextButton(onClick = onSmazat) {
+                Text(stringResource(R.string.mesto_smazat))
+            }
         }
     }
 }
@@ -105,7 +120,7 @@ internal val ukazkovaMesta = listOf(
 @Composable
 private fun MestoKartaPreview() {
     MeteoDenikTheme {
-        MestoKarta(mesto = ukazkovaMesta.first(), modifier = Modifier.padding(16.dp))
+        MestoKarta(mesto = ukazkovaMesta.first(), onSmazat = {}, modifier = Modifier.padding(16.dp))
     }
 }
 
@@ -114,6 +129,7 @@ fun PridatMestoRadek(
     nazev: String,
     onNazevChange: (String) -> Unit,
     onPridat: () -> Unit,
+    jeChyba: Boolean,
     modifier: Modifier = Modifier
 ) {
     Row(
@@ -125,6 +141,12 @@ fun PridatMestoRadek(
             onValueChange = onNazevChange,
             label = { Text(stringResource(R.string.mesto_pole_label)) },
             singleLine = true,
+            isError = jeChyba,
+            supportingText = if (jeChyba) {
+                {
+                    Text(stringResource(R.string.mesto_duplikat))
+                }
+            } else { null },
             modifier = Modifier.weight(1f)
         )
         Spacer(modifier = Modifier.width(12.dp))
@@ -142,9 +164,9 @@ fun PridatMestoRadek(
 private fun PridatMestoRadekPreview() {
     MeteoDenikTheme {
         Column(modifier = Modifier.padding(16.dp)) {
-            PridatMestoRadek(nazev = "", onNazevChange = {}, onPridat = {})
+            PridatMestoRadek(nazev = "", onNazevChange = {}, onPridat = {}, jeChyba = false,)
             Spacer(modifier = Modifier.height(16.dp))
-            PridatMestoRadek(nazev = "Zlín", onNazevChange = {}, onPridat = {})
+            PridatMestoRadek(nazev = "Zlín", onNazevChange = {}, onPridat = {}, jeChyba = false,)
         }
     }
 }
@@ -152,6 +174,7 @@ private fun PridatMestoRadekPreview() {
 @Composable
 fun MestaSeznam(
     mesta: List<Mesto>,
+    onSmazatMesto: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     if (mesta.isEmpty()) {
@@ -171,7 +194,7 @@ fun MestaSeznam(
                 items = mesta,
                 key = { mesto -> mesto.id }
             ) { mesto ->
-                MestoKarta(mesto = mesto)
+                MestoKarta(mesto = mesto, onSmazat = { onSmazatMesto(mesto.id) })
             }
         }
     }
@@ -182,8 +205,10 @@ fun MestaSeznam(
 fun MestaObsah(
     mesta: List<Mesto>,
     novyNazev: String,
+    jeChyba: Boolean,
     onNovyNazevChange: (String) -> Unit,
     onPridatMesto: () -> Unit,
+    onSmazatMesto: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Scaffold(
@@ -207,10 +232,15 @@ fun MestaObsah(
             PridatMestoRadek(
                 nazev = novyNazev,
                 onNazevChange = onNovyNazevChange,
-                onPridat = onPridatMesto
+                onPridat = onPridatMesto,
+                jeChyba = jeChyba
             )
             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
-            MestaSeznam(mesta = mesta)
+            MestaSeznam(
+                mesta = mesta,
+                onSmazatMesto = onSmazatMesto,
+                modifier = Modifier.weight(1f),
+            )
         }
     }
 }
@@ -220,22 +250,41 @@ fun MestaObrazovka(modifier: Modifier = Modifier) {
     // Jediné místo v celé obrazovce, kde bydlí stav.
     var novyNazev by rememberSaveable { mutableStateOf("") }
     var mesta by remember { mutableStateOf(ukazkovaMesta) }
+    var jeDuplikat by remember { mutableStateOf(false) }
 
     MestaObsah(
         mesta = mesta,
         novyNazev = novyNazev,
-        onNovyNazevChange = { novyNazev = it },
+        jeChyba = jeDuplikat,
+
+        onNovyNazevChange = { novyText ->
+            novyNazev = novyText
+            jeDuplikat = false
+        },
+
         onPridatMesto = {
-            val nazev = novyNazev.trim()
-            if (nazev.isNotEmpty()) {
-                mesta = mesta + Mesto(
-                    id = (mesta.maxOfOrNull { it.id } ?: 0) + 1,
-                    nazev = nazev,
-                    teplotaC = null
+            val upravenyNazev = novyNazev.trim()
+
+            val existuje = mesta.any {
+                it.nazev.trim().equals(
+                    upravenyNazev,
+                    ignoreCase = true,
                 )
+            }
+
+            if (existuje) { jeDuplikat = true } else if (upravenyNazev.isNotBlank()) {
+                val noveMesto = Mesto(
+                    id = (mesta.maxOfOrNull { it.id } ?: 0) + 1,
+                    nazev = upravenyNazev,
+                    teplotaC = null,
+                )
+                mesta = mesta + noveMesto
                 novyNazev = ""
+                jeDuplikat = false
             }
         },
+
+        onSmazatMesto = { id -> mesta = mesta.filterNot { it.id == id} },
         modifier = modifier
     )
 }
@@ -248,8 +297,10 @@ private fun MestaObsahPreview() {
         MestaObsah(
             mesta = ukazkovaMesta,
             novyNazev = "Otrokovice",
+            jeChyba = false,
             onNovyNazevChange = {},
-            onPridatMesto = {}
+            onPridatMesto = {},
+            onSmazatMesto = {}
         )
     }
 }
@@ -261,8 +312,10 @@ private fun MestaObsahPrazdnaPreview() {
         MestaObsah(
             mesta = emptyList(),
             novyNazev = "",
+            jeChyba = false,
             onNovyNazevChange = {},
-            onPridatMesto = {}
+            onPridatMesto = {},
+            onSmazatMesto = {}
         )
     }
 }
