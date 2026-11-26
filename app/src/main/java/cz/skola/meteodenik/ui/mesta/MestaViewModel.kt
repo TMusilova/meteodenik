@@ -38,6 +38,5 @@ class MestaViewModel(
 
     override fun onCleared() {
         super.onCleared()
-        Log.d("Stav", "MestaViewModel onCleared")
     }
 }

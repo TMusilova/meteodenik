@@ -164,9 +164,6 @@ private fun SeznamMestObsah(
     onMestoKliknuto: (Int) -> Unit,
     onPridejMesto: (String) -> Unit
 ) {
-    // Rozepsaný text NENÍ ve ViewModelu záměrně: je to stav jednoho prvku UI,
-    // žádná business logika s ním nepracuje, a rememberSaveable ho udrží
-    // přes rotaci i smrt procesu za nulovou cenu.
     var rozepsanyNazev by rememberSaveable { mutableStateOf("") }
 
     Scaffold { insety ->
@@ -245,7 +242,6 @@ private fun RadekMesta(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onKlik),
-        // vybrané město dostane rámeček v barvě tématu
         border = if (vybrane) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null
     ) {
         Row(
