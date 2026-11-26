@@ -52,4 +52,14 @@
     <string name="nove_mesto">New city</string>
     <string name="pridat">Add</string>
     <string name="zpet">Back</string>
+
+    <string name="chyba_bez_pripojeni">You are not connected to the internet. Check your Wi-Fi or mobile data connection.</string>
+    <string name="chyba_server_neodpovida">The server is not responding. Please try again in a moment.</string>
+    <string name="chyba_prilis_mnoho_dotazu">You have reached the request limit. Please try again in a minute.</string>
+    <string name="chyba_pozadavku">Failed to load data. Try removing and adding the city again.</string>
+    <string name="chyba_serveru">The data provider is experiencing an issue. Please try again later.</string>
+    <string name="chyba_neplatna_odpoved">The server returned an unexpected response. If you are using public Wi-Fi, please sign in to the network.</string>
+    <string name="chyba_jina_site">The connection could not be completed.</string>
+    <string name="akce_zkusit_znovu">Try again</string>
+    <string name="akce_obnovit">Refresh</string>
 </resources>
