@@ -23,10 +23,6 @@ internal fun GeoMistoDto.toDomain(): NalezeneMesto = NalezeneMesto(
     delka = longitude
 )
 
-/**
- * Číselník WMO Weather interpretation codes (WW), jak ho používá Open-Meteo.
- * Ověřeno podle open-meteo.com/en/docs, 31. 8. 2026.
- */
 private fun wmoNaStav(kod: Int): StavPocasi = when (kod) {
     0 -> StavPocasi.JASNO
     1, 2 -> StavPocasi.POLOJASNO

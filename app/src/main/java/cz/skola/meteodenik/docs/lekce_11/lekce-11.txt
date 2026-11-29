@@ -1,0 +1,5 @@
+https://api.open-meteo.com/v1/forecast?latitude=49.2265&longitude=17.6683&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m&timezone=auto
+200
+164 ms
+311 B
+application/json; charset=utf-8

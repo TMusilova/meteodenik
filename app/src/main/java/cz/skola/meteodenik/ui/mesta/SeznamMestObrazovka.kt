@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -22,11 +23,20 @@ import cz.skola.meteodenik.R
 @Composable
 fun SeznamMestObrazovka(
     onMestoKliknuto: (Int) -> Unit,
+    onHledatMesto: (() -> Unit)? = null,
     viewModel: MestaViewModel = viewModel()
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
 
-    Scaffold { insety ->
+    Scaffold(
+        floatingActionButton = {
+            if (onHledatMesto != null) {
+                ExtendedFloatingActionButton(onClick = onHledatMesto) {
+                    Text(stringResource(R.string.pridat))
+                }
+            }
+        }
+    ) { insety ->
         Column(modifier = Modifier.padding(insety)) {
             Row(
                 modifier = Modifier

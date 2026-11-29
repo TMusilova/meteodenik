@@ -31,13 +31,14 @@ fun SeznamMestObsah(
             LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
         }
 
-        if (stav.chyba != null) {
+        val duvod = stav.chyba
+        if (duvod != null) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = stringResource(stav.chyba.textProUzivatele()),
+                    text = stringResource(duvod.textProUzivatele()),
                     modifier = Modifier.weight(1f)
                 )
                 Button(onClick = onZkusitZnovu) {
@@ -50,7 +51,7 @@ fun SeznamMestObsah(
             items(stav.mesta, key = { it.mesto.id }) { radek ->
                 MestoKarta(
                     radek = radek,
-                    modifier = Modifier.clickable { onMestoKliknuto(radek.mesto.id) }   // navigace z lekce 08
+                    modifier = Modifier.clickable { onMestoKliknuto(radek.mesto.id) }
                 )
             }
         }
