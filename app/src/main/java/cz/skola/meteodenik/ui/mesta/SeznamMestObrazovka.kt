@@ -16,15 +16,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import cz.skola.meteodenik.R
 
 @Composable
 fun SeznamMestObrazovka(
     onMestoKliknuto: (Int) -> Unit,
     onHledatMesto: (() -> Unit)? = null,
-    viewModel: MestaViewModel = viewModel()
+    viewModel: MestaViewModel = hiltViewModel()
 ) {
     val stav by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -52,14 +52,15 @@ fun SeznamMestObrazovka(
                 TextButton(onClick = { viewModel.obnov(vynutit = true) }) {
                     Text(stringResource(R.string.akce_obnovit))
                 }
+
+                TextButton(onClick = viewModel::prepniJednotku) {
+                    Text(stringResource(R.string.prepnout_jednotky))
+                }
             }
             SeznamMestObsah(
                 stav = stav,
                 onZkusitZnovu = { viewModel.obnov(vynutit = true) },
-                onMestoKliknuto = { id ->
-                    viewModel.vyberMesto(id)
-                    onMestoKliknuto(id)
-                }
+                onMestoKliknuto = onMestoKliknuto
             )
         }
     }

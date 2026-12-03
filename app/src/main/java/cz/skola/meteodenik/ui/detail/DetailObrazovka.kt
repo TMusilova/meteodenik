@@ -12,8 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.viewModel
 import cz.skola.meteodenik.R
 import cz.skola.meteodenik.model.Mesto
 import cz.skola.meteodenik.model.MeteoZaznam
@@ -28,9 +28,9 @@ private val FORMAT_CASU: DateTimeFormatter = DateTimeFormatter.ofPattern("d. M. 
 @Composable
 fun DetailObrazovka(
     onZpet: () -> Unit,
-    viewModel: DetailViewModel = viewModel()
+    hiltViewModel: DetailViewModel = hiltViewModel()
 ) {
-    val stav by viewModel.uiState.collectAsStateWithLifecycle()
+    val stav by hiltViewModel.uiState.collectAsStateWithLifecycle()
     DetailObsah(mesto = stav.mesto, pocasi = stav.pocasi, onZpet = onZpet)
 }
 
