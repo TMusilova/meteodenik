@@ -59,8 +59,13 @@ fun SeznamMestObrazovka(
                 TextButton(onClick = viewModel::prepniJednotku) {
                     Text(stringResource(R.string.prepnout_jednotky))
                 }
+            }
 
-                val context = LocalContext.current
+            val context = LocalContext.current
+            Row(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
                 Button(onClick = { Planovac.naplanujDenniAktualizaci(context) }) {
                     Text("Naplánovat aktualizaci")
                 }
@@ -68,6 +73,10 @@ fun SeznamMestObrazovka(
                     Text("Aktualizovat hned")
                 }
             }
+
+            HistorieSekce(modifier = Modifier.padding(horizontal = 16.dp))
+            StavUlohySekce(modifier = Modifier.padding(horizontal = 16.dp))
+
             SeznamMestObsah(
                 stav = stav,
                 onZkusitZnovu = { viewModel.obnov(vynutit = true) },
